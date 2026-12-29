@@ -4,17 +4,22 @@ const nodemailer = require("nodemailer");
 const sendMail = async (toSend) => {
   // MAIL_ENABLED=false evita enviar correos (p. ej. durante la carga de datos de prueba)
   if (process.env.MAIL_ENABLED === "false") return;
+  const { MAIL_SERVICE, MAIL_USER, MAIL_PASSWORD } = process.env;
+  if (!MAIL_USER || !MAIL_PASSWORD) {
+    console.log("Correo no enviado: faltan MAIL_USER o MAIL_PASSWORD");
+    return;
+  }
   try {
     const transporter = nodemailer.createTransport({
-      service: "hotmail",
+      service: MAIL_SERVICE || "hotmail",
       auth: {
-        user: "BeautifyStaff@hotmail.com",
-        pass: "beautify123",
+        user: MAIL_USER,
+        pass: MAIL_PASSWORD,
       },
     });
 
     const info = await transporter.sendMail({
-      from: "Beautify <BeautifyStaff@hotmail.com>",
+      from: `Beautify <${MAIL_USER}>`,
       to: toSend.to,
       subject: toSend.subject,
       html: toSend.html,

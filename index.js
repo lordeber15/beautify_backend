@@ -8,6 +8,7 @@ const port = process.env.PORT || 3001;
 conn.sync({ alter: true }).then(() => {
   server.listen(port, async () => {
     console.log("%s listening at 3001"); // eslint-disable-line no-console
-    allDataFunctions();
+    // Datos de prueba: solo se cargan con SEED_DATA=true y si no hay productos
+    if (process.env.SEED_DATA === "true") allDataFunctions();
   });
 });
