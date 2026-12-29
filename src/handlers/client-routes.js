@@ -14,7 +14,7 @@ const {
 } = require("../validations/validationClient");
 const findOrCreateClient = require("../controllers/Clients/findOrCreateClient");
 const banClient = require("../controllers/Clients/banClient");
-const unbanClient = require("../controllers/Clients/unBanClient");
+const unbanClient = require("../controllers/Clients/unbanClient");
 
 router.get("/", async (req, res) => {
   try {

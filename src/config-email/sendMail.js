@@ -2,6 +2,8 @@ const nodemailer = require("nodemailer");
 
 // Llamar a la función `mail` y pasar `mailOptions` como argumento
 const sendMail = async (toSend) => {
+  // MAIL_ENABLED=false evita enviar correos (p. ej. durante la carga de datos de prueba)
+  if (process.env.MAIL_ENABLED === "false") return;
   try {
     const transporter = nodemailer.createTransport({
       service: "hotmail",
