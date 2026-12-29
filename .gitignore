@@ -25,3 +25,8 @@ dist-ssr
 # package-lock.json
 package-lock.json
 
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
