@@ -1,16 +1,11 @@
 const { Service } = require("../../db");
+const pick = require("../../utils/pick");
 
 const putService = async (id, newValues) => {
-    const serviceToModify =  await Service.findByPk(id)
-    for (key in newValues){
-           await serviceToModify.update(
-                {
-                    [key]: newValues[key]
-                }
-            )
-    }
-    
-    return serviceToModify
-}
+  const service = await Service.findByPk(id);
+  return service.update(
+    pick(newValues, ["name", "description", "price", "image", "duration"])
+  );
+};
 
-module.exports = putService
+module.exports = putService;

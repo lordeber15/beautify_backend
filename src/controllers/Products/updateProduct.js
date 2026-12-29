@@ -1,4 +1,5 @@
 const { Product, Category } = require("../../db");
+const pick = require("../../utils/pick");
 
 const updateProduct = async (id, propertys) => {
   if (propertys.name)
@@ -11,13 +12,23 @@ const updateProduct = async (id, propertys) => {
       propertys.description[0].toUpperCase() + propertys.description.slice(1);
 
   const product = await Product.findByPk(id);
-  const updatedProduct = await product.update(propertys);
+  const updatedProduct = await product.update(
+    pick(propertys, [
+      "name",
+      "description",
+      "image",
+      "price",
+      "discount",
+      "stock",
+      "state",
+    ])
+  );
 
   if (propertys.category) {
     const [category, created] = await Category.findOrCreate({
       where: { name: propertys.category },
     });
-    updatedProduct.setCategory(category.id);
+    await updatedProduct.setCategory(category.id);
   }
 
   const category = await Category.findByPk(updatedProduct.CategoryId);

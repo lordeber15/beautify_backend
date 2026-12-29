@@ -8,7 +8,7 @@ const {
   setCategories,
   deleteAllTestData,
 } = require("./productsData");
-const router = session(app);
+const router = session.agent(app).set("Authorization", "Bearer admin@test.com");
 
 describe("Test for products routes", () => {
   it("Should send status 200", async () => {

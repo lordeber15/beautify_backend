@@ -3,7 +3,7 @@ const app = require("../../../src/app");
 const newService = require('./serviceData.json')
 const { Service } = require("../../../src/db");
 
-const router = session(app);
+const router = session.agent(app).set("Authorization", "Bearer admin@test.com");
 
 describe("Test for service routes", () => {
   it("Should get all services", async () => {

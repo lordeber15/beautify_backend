@@ -94,7 +94,7 @@ router.get("/profesional/:profesionalId", async (req, res) => {
 
 router.post("/", postAppointmentValidation, async (req, res) => {
   try {
-    const { profesionalId, clientId, serviceId, date, hour, paid } = req.body;
+    const { profesionalId, clientId, serviceId, date, hour } = req.body;
 
     const appointmentCreated = await createAppointment(
       profesionalId,
@@ -102,7 +102,7 @@ router.post("/", postAppointmentValidation, async (req, res) => {
       serviceId,
       date,
       hour,
-      paid
+      false //* sólo MercadoPago puede marcar una cita como pagada
     );
 
     res.status(201).json(appointmentCreated);
@@ -118,7 +118,7 @@ router.patch(
     try {
       const { appointmentId } = req.params;
       const newData = req.body;
-      const updateData = updateAppointment(appointmentId, newData);
+      await updateAppointment(appointmentId, newData);
       return res.status(201).json({ message: "updated successfully" });
     } catch (error) {
       return res.status(500).json({ Error: "Error trying to update data" });

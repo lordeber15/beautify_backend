@@ -2,7 +2,7 @@ const session = require("supertest");
 const app = require("../../../src/app");
 const {createProfesionals, modifyProfesionals, deleteAllTestData} = require('./professionalsData')
 const {Profesional} = require('../../../src/db')
-const router = session(app);
+const router = session.agent(app).set("Authorization", "Bearer admin@test.com");
 
 
 describe('Test for professional routes', () => {

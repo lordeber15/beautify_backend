@@ -3,7 +3,7 @@ const app = require("../../../src/app");
 const {createCategories, deleteAllTestData } = require('./categoriesData')
 
 
-const router = session(app);
+const router = session.agent(app).set("Authorization", "Bearer admin@test.com");
 
 describe('Test for categories routes', () => {
     it('Should respond with status 200', async () => {

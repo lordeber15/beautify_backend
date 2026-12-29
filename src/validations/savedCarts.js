@@ -30,6 +30,8 @@ const postCartValidation = async (req, res, next) => {
   if (!client) return res.status(400).json({ error: "client not found" });
 
   //* validaciones de los productos
+  if (!Array.isArray(products))
+    return res.status(400).json({ error: "products must be an array" });
   if (!products.length) return next();
   for (const { id, quantity } of products) {
     if (String(id) === "NaN")

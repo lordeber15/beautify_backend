@@ -1,51 +1,48 @@
-const { Shop, ShopsDetail, Product } = require("../../db");
-const sendMailByShop = require("../../config-email/sendMailByShop");
+const { conn, Shop, ShopsDetail, Product } = require("../../db");
 
-const postNewShop = async (shopData) => {
-  //* creamos la compra general y la asociamos con el cliente
-  const newShop = await Shop.create({
-    amount: shopData.amount,
-    discount: shopData.discount,
-  });
-  newShop.setClient(shopData.clientId);
+//* registra la compra, sus detalles y descuenta el stock, todo o nada
+const createShop = async (shopData, transaction) => {
+  const newShop = await Shop.create(
+    {
+      amount: shopData.amount,
+      discount: shopData.discount,
+      ClientId: shopData.clientId,
+    },
+    { transaction }
+  );
 
-  //* por cada producto comprado creamos un detalle, al que asociamos con la compra general y el producto
-  //* lo devolvemos de manera organizada en un nuevo objeto
-
-  //* el map devuelve un array de promesas, que se resuelven en el Promise.all()
-  const promises = shopData.details.map(async (detail) => {
-    const newDetail = await ShopsDetail.create({
-      price: detail.price,
-      count: detail.count,
-    });
-    newDetail.setProduct(detail.productId);
-    newDetail.setShop(newShop.id);
-
-    const product = await Product.findByPk(detail.productId);
-    product.update({ stock: product.stock - detail.count });
-
-    const finalDetail = {
+  const details = [];
+  for (const { productId, price, count } of shopData.details) {
+    const product = await Product.findByPk(productId, { lock: true, transaction });
+    const newDetail = await ShopsDetail.create(
+      { price, count, ProductId: productId, ShopId: newShop.id },
+      { transaction }
+    );
+    await product.update(
+      { stock: Math.max(product.stock - count, 0) },
+      { transaction }
+    );
+    details.push({
       id: newDetail.id,
-      price: newDetail.price,
-      count: newDetail.count,
-      productId: newDetail.ProductId,
+      price,
+      count,
+      productId,
       productName: product.name,
-    };
-    return finalDetail;
-  });
+    });
+  }
 
-  const details = await Promise.all(promises);
-
-  //* reorganizamos la información de la compra general en un nuevo objeto
-  const finalShop = {
+  return {
     id: newShop.id,
     amount: newShop.amount,
     discount: newShop.discount,
     clientId: newShop.ClientId,
     details,
   };
-
-  return finalShop;
 };
+
+const postNewShop = (shopData, transaction) =>
+  transaction
+    ? createShop(shopData, transaction)
+    : conn.transaction((newTransaction) => createShop(shopData, newTransaction));
 
 module.exports = postNewShop;

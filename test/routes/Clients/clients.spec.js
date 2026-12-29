@@ -2,7 +2,7 @@ const session = require("supertest");
 const app = require("../../../src/app");
 const {generateClients, deleteAllTestData, dataToModify} = require('./clientData')
 const {Client} = require('../../../src/db')
-const router = session(app);
+const router = session.agent(app).set("Authorization", "Bearer admin@test.com");
 
 describe('Test for client routes', () => {
     it('Should create new client', async () => {

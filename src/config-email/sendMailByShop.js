@@ -1,6 +1,7 @@
 
 
 const sendMail = require("./sendMail");
+const escapeHtml = require("../utils/escapeHtml");
 
 const sendMailByShop = async (name, purchase, email) => {
 const html = `<!DOCTYPE html>
@@ -78,7 +79,7 @@ const html = `<!DOCTYPE html>
    
   
   <div class="content">
-  <p>Dear <b>${name} </b>,
+  <p>Dear <b>${escapeHtml(name)} </b>,
   
 Thank you for your purchase at Beautify! We are excited that you have chosen our online store for your</br> 
 beauty and personal care needs. This email is to confirm the details of your order. Please find all the</br>
@@ -97,7 +98,7 @@ Order Details:
   ${purchase.details.map(each => {
     return(
       `<ul>
-      <li>Product: ${each.productName}</li>
+      <li>Product: ${escapeHtml(each.productName)}</li>
       <li>Quantity: ${each.count}</li>
       <li>Price: ${each.price}</li>
       </ul> `

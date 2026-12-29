@@ -12,7 +12,10 @@ const appointmentsRouter = require("../handlers/appointments-routes");
 
 const mercadoPago = require("../handlers/mercadoPago-routes");
 const savedCartsRouter = require("../handlers/savedCarts-routes");
+const access = require("./access");
 const router = Router();
+
+router.use(access);
 
 router.use("/mercadopago", mercadoPago);
 router.use("/comments", commentsRouter);

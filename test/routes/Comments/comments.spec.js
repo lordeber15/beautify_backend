@@ -11,7 +11,7 @@ const {
 } = require("./commentsData");
 const { Comment, Client } = require("../../../src/db");
 
-const router = session(app);
+const router = session.agent(app).set("Authorization", "Bearer admin@test.com");
 
 describe("Test for comments route", () => {
   it("Should post a new comment", async () => {

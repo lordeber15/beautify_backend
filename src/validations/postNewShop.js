@@ -15,7 +15,7 @@ const postNewShopValidation = async (req, res, next) => {
     return res.status(400).json({ error: "clientId must be an Integer" });
 
   //* chequea que el array de detalles no esté vacío
-  if (!details.length)
+  if (!Array.isArray(details) || !details.length)
     return res
       .status(400)
       .json({ error: "must have at least one product detail" });
@@ -31,7 +31,7 @@ const postNewShopValidation = async (req, res, next) => {
         .status(400)
         .json({ error: "price, count and productId must be numbers" });
 
-    if (productId !== Math.floor(productId) || count !== Math.floor(count))
+    if (productId !== Math.floor(productId) || count !== Math.floor(count) || count < 1)
       return res
         .status(400)
         .json({ error: "count and productId must be Integers" });

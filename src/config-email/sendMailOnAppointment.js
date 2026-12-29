@@ -1,5 +1,6 @@
 
 const sendMail = require("./sendMail");
+const escapeHtml = require("../utils/escapeHtml");
 
 const sendMailOnAppointment = async (name, service, appointment, professional, email) => {
 const html = `<!DOCTYPE html>
@@ -77,7 +78,7 @@ const html = `<!DOCTYPE html>
    
   
   <div class="content">
-  <p>Dear<b>${name} </b>,
+  <p>Dear<b>${escapeHtml(name)} </b>,
   
   
   We are pleased to confirm that we have received and scheduled your appointment at Beautify! 
@@ -87,8 +88,8 @@ const html = `<!DOCTYPE html>
   Date and Time: ${appointment.date} at ${appointment.hour}</br>
   Estimated Duration: ${service.duration}</br>
   
-  Scheduled Service: ${service.name}</br>
-  Assigned Specialist: ${professional}</br>
+  Scheduled Service: ${escapeHtml(service.name)}</br>
+  Assigned Specialist: ${escapeHtml(professional)}</br>
   </p>
   <p>
   Please remember that it is important to arrive on time for your appointment so that we can provide you with the best possible service.

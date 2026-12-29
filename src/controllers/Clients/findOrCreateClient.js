@@ -1,7 +1,8 @@
 const { Client } = require("../../db");
+const findClientByEmail = require("../../utils/findClientByEmail");
 const signUpMail = require('../../config-email/signUpMail')
 const findOrCreateClient = async (email, fullName, image, phone, adress) => {
-  let client = await Client.findOne({ where: { email } });
+  let client = await findClientByEmail(email);
   if (!client){
     client = await Client.create({
       email,

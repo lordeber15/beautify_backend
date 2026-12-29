@@ -1,8 +1,8 @@
-const { Client } = require("../../db");
+const findClientByEmail = require("../../utils/findClientByEmail");
 
 
 const getClientByEmail = async (email) => {
-  const client = await Client.findOne({ where: { email } });
+  const client = await findClientByEmail(email);
   return client.dataValues;
 };
 

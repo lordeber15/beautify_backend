@@ -24,7 +24,9 @@ router.get("/:serviceId", async (req, res) => {
     const { serviceId } = req.params;
     const response = await getServiceData(serviceId);
     res.json(response);
-  } catch (error) {}
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
 });
 
 router.post("/", validatePostService, async (req, res) => {

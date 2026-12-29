@@ -1,5 +1,6 @@
 
 const sendMail = require('./sendMail')
+const escapeHtml = require("../utils/escapeHtml");
 
 
 const sendContactMail = async  (name, email) => {
@@ -66,7 +67,7 @@ const html = `<!DOCTYPE html>
     <div class="top"></div>
     <div class="container">
      
-    <p>Dear<b> ${name}</b>!!</p>
+    <p>Dear<b> ${escapeHtml(name)}</b>!!</p>
 
 
 

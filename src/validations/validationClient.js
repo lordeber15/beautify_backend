@@ -1,4 +1,5 @@
 const { Client, Shop } = require("../db");
+const findClientByEmail = require("../utils/findClientByEmail");
 
 const validationSaveClient = async (req, res, next) => {
   try {
@@ -37,7 +38,7 @@ const validateClientExistence = async (req, res, next) => {
     const { email } = req.params;
     const regex = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,3}$/;
     if (!email.match(regex)) throw new Error("InvalidEmail");
-    const client = await Client.findOne({ where: { email } });
+    const client = await findClientByEmail(email);
     if (!client) throw new Error("Client not found");
     next();
   } catch (error) {
@@ -47,11 +48,7 @@ const validateClientExistence = async (req, res, next) => {
 
 const validateFindOrCreate = async (req, res, next) => {
   try {
-    const { email, fullName, adress, phone, image } = req.body;
-    if (!email) throw new Error("EmailRequired");
-    const regex = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,3}$/;
-    if (!email.match(regex)) throw new Error("InvalidEmail");
-    if (email.length > 255) throw new Error("InvalidEmail");
+    const { fullName, adress, phone, image } = req.body;
 
     if (fullName) {
       if (fullName.length > 255) throw new Error("Name's too long");
